@@ -1,0 +1,43 @@
+<ion-header>
+  <ion-toolbar>
+     <ion-title>Perfil</ion-title>
+    <ion-buttons slot="start">
+      <ion-button (click)="voltarHome()">Voltar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Card com dados fixos -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ nome }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p><b>Código da Turma:</b> {{ turma }}</p>
+      <p><b>Unidade:</b> {{ unidade }}</p>
+      <p><b>Horário:</b> {{ horario }}</p>
+      <p><b>Matricula:</b> {{ matricula }}</p>
+      <img [src]="foto" alt="Foto do perfil" class="profile-photo"/>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Campos editáveis -->
+  <ion-list>
+    <ion-item>
+      <ion-label position="stacked">E-mail</ion-label>
+      <ion-input [(ngModel)]="email" placeholder="Digite seu e-mail"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Bio</ion-label>
+      <ion-textarea [(ngModel)]="bio" placeholder="Escreva algo sobre você"></ion-textarea>
+    </ion-item>
+  </ion-list>
+
+  <ion-button expand="block" color="primary" style="margin-top:15px;">
+    Salvar Alterações
+  </ion-button>
+
+</ion-content>
